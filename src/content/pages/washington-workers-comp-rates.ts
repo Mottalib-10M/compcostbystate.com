@@ -33,6 +33,7 @@ ${h.mini('wa', { t: 'Cost for your crew', p: ['wa', 'emp'], d: { wa: '4904', emp
 <p>The experience factor of the employer’s account multiplies part of the rate, like a mod elsewhere. A new account starts at 1.00 and the factor appears on the rate notice. The ${h.a('experience-modification-rate', 'mod page')} explains how claims feed such a factor.</p>
 <h2>Washington against the other states</h2>
 <p>To compare Washington with other states, the Oregon study converts its hourly rates to a rate per $100 of payroll. On that basis Washington ranked ${K.ord(WAS.rank)} of ${K.N} jurisdictions with rates in effect on January 1, 2024, at ${K.r100(WAS.index)} per $100, up from ${K.ord(WAS.rank2022)} in the previous study. Its clerical office rate was the lowest of all states at ${K.r100(K.rate('8810', 'WA'))} per $100, while its roofing rate ranked ${K.ord(K.rank('5551', 'WA'))}. The ${h.a('workers-comp-rates-by-state', 'state ranking')} shows all jurisdictions, and the ${h.a('workers-comp-rate-changes', 'rate change page')} applies the 2027 average to a yearly bill.</p>
+<p><strong>2027 rates: proposed, final on November 30.</strong> The 2027 figures on this page are L&I’s proposal. The ${h.src('wa_notice2027', 'Department of Labor & Industries')} adopts the final rates on November 30, 2026, and they take effect on January 1, 2027; this page and the calculator will switch to the adopted rates as soon as L&I publishes them.</p>
 <p><strong>Where the figures come from.</strong> The 2026 rates and the proposed 2027 rates are the spreadsheets L&I publishes by risk class and fund, read on ${K.day(K.P.retrieved_at)} (${h.src('wa_fund2027', 'proposed 2027 table')}). The average across all classes comes from L&I’s table by business type (${h.src('wa_bus2027', 'Washington Department of Labor & Industries')}).</p>
 <h2>What the hourly basis means for an employer</h2>
 <p>Two clerical employees in Washington, one paid ${K.usd(20)} an hour and the other ${K.usd(45)}, cost the same in workers’ compensation: ${K.r4(office.comp)} for each hour worked in 2026. In a state that prices per $100 of payroll, the second would cost more than twice as much. A crew that works long weeks pays in proportion to its hours, whatever the hourly wage.</p>
@@ -41,5 +42,5 @@ ${h.mini('wa', { t: 'Cost for your crew', p: ['wa', 'emp'], d: { wa: '4904', emp
 `,
   tool: 'wa',
   related: ['workers-comp-rate-changes', 'workers-comp-rates-by-state', 'experience-modification-rate', 'workers-comp-requirements-by-state'],
-  sources: ['wa_rates', 'wa_fund2026', 'wa_fund2027', 'wa_bus2027', 'wa_account'],
+  sources: ['wa_rates', 'wa_fund2026', 'wa_fund2027', 'wa_bus2027', 'wa_notice2027', 'wa_account'],
 });

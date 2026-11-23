@@ -33,6 +33,12 @@
         "en": "Washington Department of Labor & Industries, 2026 hourly rates by risk class and fund (spreadsheet)"
       }
     },
+    "wa_notice2027": {
+      "url": "https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/rates-notice",
+      "label": {
+        "en": "Washington Department of Labor & Industries, 2027 rates notice: 4.9% average increase proposed, final rates adopted on November 30, in effect January 1, 2027"
+      }
+    },
     "wa_fund2027": {
       "url": "https://lni.wa.gov/insurance/_docs/Proposed2027RatesByClassCodeFund.xlsx",
       "label": {
