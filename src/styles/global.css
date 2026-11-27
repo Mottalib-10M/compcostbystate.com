@@ -149,6 +149,7 @@ header nav[aria-label] { background:#0A3161 !important; border-bottom:5px solid 
 header nav[aria-label] > div > a, header nav[aria-label] > div > a span, header nav[aria-label] .nav-dropdown-trigger, #mobile-menu-toggle, header nav[aria-label] a:not(#mobile-menu a):not(.nav-dropdown-panel a), header nav[aria-label] button:not(#mobile-menu button) { color:#fff !important; }
 header nav[aria-label] a[class*="border"]:not(#mobile-menu a) { border-color:rgba(255,255,255,.75) !important; }
 header nav[aria-label] img { background:#fff; border-radius:8px; padding:2px; }
+header nav[aria-label] .nav-dropdown-trigger:is(:hover,:focus-visible,[aria-expanded="true"]), header nav[aria-label] > div > div > a:hover { background:rgba(255,255,255,.14) !important; }
 header nav[aria-label] .nav-dropdown-panel, #mobile-menu { background:#fff !important; }
 header nav[aria-label] .nav-dropdown-panel a, #mobile-menu a, #mobile-menu button, #mobile-menu span { color:#0F172A !important; }
 /* Bandeau héros pleine largeur dans la couleur forte */
