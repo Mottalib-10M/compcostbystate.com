@@ -65,7 +65,7 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
   const set = (id: string) => (x: number | string) => { setV((o) => fit({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
   const field = (i: Input) => {
     const id = `${idPrefix}-${i.id}`;
-    const cls = i.wide ? 'sm:col-span-2' : '';
+    const cls = ''; // one column: every field the same width (editor, 2026-11-28); `wide` no longer spans
     if (i.kind === 'choice') return <div key={i.id} className={`grid grid-rows-subgrid row-span-3 ${cls}`}><Choice id={id} label={i.label} value={String(v[i.id])} options={i.options} onChange={set(i.id)} /></div>;
     if (i.kind === 'select') return <SelectField key={i.id} id={id} label={i.label} value={String(v[i.id])} onChange={set(i.id)} options={i.dyn ? i.dyn(v) : i.options} help={i.help} className={cls} />;
     return <NumberField key={i.id} id={id} label={i.label} value={Number(v[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} fixed={i.fixed} help={i.help} className={cls} />;
@@ -79,9 +79,9 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
   return (
     <div className="rounded-xl border border-navy-200 bg-white p-4 sm:p-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
+        <form className="grid content-start grid-cols-1 gap-x-4 gap-y-3 lg:sticky lg:top-24 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           {spec.profiles && spec.profiles.length > 0 && (
-            <div data-profils className="sm:col-span-2">
+            <div data-profils>
               <p className="mb-1 text-sm font-medium text-navy-700">Start from your case</p>
               <div className="flex flex-wrap gap-2">
                 {spec.profiles.map((p) => {
@@ -94,10 +94,10 @@ export default function SpecTool({ kind, arg, methodHref, idPrefix = 't' }: Prop
           )}
           {main.map(field)}
           {adv.length > 0 && (
-            <details className="sm:col-span-2 rounded-lg border border-navy-200 px-3 py-2">
+            <details className="rounded-lg border border-navy-200 px-3 py-2">
               <summary className="cursor-pointer text-sm font-medium text-navy-700">More details (optional)
                 <span data-actuellement className="mt-0.5 block text-xs font-normal text-navy-600">{resumeChamps(adv, v)}</span></summary>
-              <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">{adv.map(field)}</div>
+              <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3">{adv.map(field)}</div>
             </details>
           )}
         </form>

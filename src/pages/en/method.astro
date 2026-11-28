@@ -15,8 +15,8 @@ const R = K.rate(CODE, ST);
 const nRules = Object.keys(K.RULES).length;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'How the figures are built', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'How the figures are built', path }])]} breadcrumbs={[{ label: 'How the figures are built' }]}>
+  <header slot="bandeau" class="pb-6"><h1 class="font-serif text-[1.75rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">How the workers’ comp cost figures are built</h1></header>
   <article class="prose prose-slate max-w-none prose-headings:font-serif">
-    <h1>How the workers’ comp cost figures are built</h1>
     <p><strong>Every premium on this site is payroll divided by 100, times a published average rate for one class of work in one state, times the experience modification you enter. The rates come from a state study and a state fund; nothing is a quote, and no insurer’s price is reproduced.</strong></p>
     <p>{VALUE}</p>
     <h2>1. Rates of 51 jurisdictions and 53 classes</h2>
