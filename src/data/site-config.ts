@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (prebuild, MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of workers' compensation cost tools built on state rate studies and state fund rate tables"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners turns the rate tables that states publish into an employer's answer: what workers' compensation costs per $100 of payroll for one class of work in one state, where that state ranks among 51 jurisdictions in the Oregon Department of Consumer and Business Services study, how an experience modification moves the premium, and which states require coverage from the first employee. We are not an insurer, an agent or a broker, quote no policy and ask for no contact details."};

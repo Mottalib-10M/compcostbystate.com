@@ -1,7 +1,7 @@
 /**
  * Writing kit (CONTRIBUTING-PAGES.md): every figure written in a page comes from here, never typed by hand.
- *   K.rate(code, st), K.rank(code, st)   class rate per $100 and rank (Oregon DCBS study, January 1, 2024)
- *   K.S(st)                              state index row { index, rank, rank2022, pctMedian, effective }
+ *   K.rate(code, st), K.rank(code, st)   class rate per $100 and rank (Oregon DCBS study, January 1, 2026)
+ *   K.S(st)                              state index row { index, rank, rank2024, pctMedian, effective }
  *   K.R(code)                            class ranking { list, median, high, low, count, missing }
  *   K.prem(payroll, rate, mod)           premium
  *   K.WA(code, hours, year)              Washington state fund cost

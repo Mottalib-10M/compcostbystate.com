@@ -1,7 +1,7 @@
 /**
  * The calculators of the site, rendered by components/calc/SpecTool.tsx (full tool) and MiniSim.tsx (mini-simulator).
  * Every rate comes from the engine (lib/engine/comp.ts) and its data files: the Oregon DCBS study of rates in effect on
- * January 1, 2024 (51 jurisdictions, 53 classes, dollars per $100 of payroll) and the Washington L&I hourly rates.
+ * January 1, 2026 (51 jurisdictions, 53 classes, dollars per $100 of payroll) and the Washington L&I hourly rates.
  * The reader enters payroll, headcount and an experience modification; nothing is a quote. This file ships to the browser.
  */
 import type { ToolSpec, V, Input, ToolOut } from './tool-types';
@@ -57,7 +57,7 @@ function spec(inputs: Input[], arg: Record<string, number | string>, run: (v: V)
 const caseText = (v: V) => `Example: ${classOf(s(v, 'code')).short.toLowerCase()} (${cc(s(v, 'code'))}) in ${stateName(s(v, 'st'))}, ${usd(n(v, 'pay'))} of payroll`;
 /** One date sentence (naive testers 2026-11-14: "2024, 2023, 2022, 2026: which one counts?"). */
 /** Third pass: one short line (the long paragraph was skipped, and "Oregon" read as "Oregon prices"). */
-const STUDY = 'Rates of January 1, 2024, from the latest official comparison of all 50 states and DC (published in June 2025 by Oregon’s insurance regulator). A ballpark figure, not a quote.';
+const STUDY = 'Rates of January 1, 2026, from the latest official comparison of all 50 states and DC (published in December 2026 by Oregon’s insurance regulator). A ballpark figure, not a quote.';
 
 /** Premium of a class in a state, and the same payroll in the cheapest and dearest states. */
 function estimate(v: V): ToolOut {
@@ -150,7 +150,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
         [`Cheapest: ${stateName(all[all.length - 1].c)}`, `${formatNumber(all[all.length - 1].pctMedian, 0)}% of the median`],
         ['Your own premium', 'follows your class code: use the class calculator'],
       ],
-      table: { compact: true, caption: '50 states and DC, most expensive first: price level, all work mixed (rates of January 1, 2024)', headers: ['Rank', 'State', 'Price level (median state = 100%)'], align: ['r', 'l', 'r'], rows: all.map((y) => [String(y.rank), NAMES[y.c], `${formatNumber(y.pctMedian, 0)}%`]), keep: [all.findIndex((y) => y.c === st)], more: `Show all ${N_STATES} states` },
+      table: { compact: true, caption: '50 states and DC, most expensive first: price level, all work mixed (rates of January 1, 2026)', headers: ['Rank', 'State', 'Price level (median state = 100%)'], align: ['r', 'l', 'r'], rows: all.map((y) => [String(y.rank), NAMES[y.c], `${formatNumber(y.pctMedian, 0)}%`]), keep: [all.findIndex((y) => y.c === st)], more: `Show all ${N_STATES} states` },
       note: 'A price level compares states on one footing, all work mixed: 200% means about twice the median state. Your own premium follows your kind of work: the class calculator gives it in dollars.',
     };
   }),
@@ -197,7 +197,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
   wa: (arg = {}) => spec([
     { kind: 'select', id: 'wa', label: 'Washington risk class', def: '0510', options: Object.entries(WA).map(([k, c]) => ({ value: k, label: `${k} ${waDesc(c.desc)}` })), wide: true, help: 'The four-digit class on the rate notice of the Washington Department of Labor & Industries' },
     { id: 'emp', label: 'Workers', def: 5, max: 100000 }, { id: 'hrs', label: 'Hours a year per worker', def: 2000, max: 8784 },
-    { kind: 'select', id: 'yr', label: 'Year', def: '2026', options: [{ value: '2026', label: '2026 (adopted)' }, { value: '2027', label: '2027 (proposed)' }] },
+    { kind: 'select', id: 'yr', label: 'Year', def: '2026', options: [{ value: '2026', label: '2026 (adopted)' }, { value: '2027', label: '2027 (adopted)' }] },
   ], arg, (v) => {
     const hours = n(v, 'emp') * n(v, 'hrs'), yr = s(v, 'yr') === '2027' ? 2027 : 2026, c = waCost(s(v, 'wa'), hours, yr);
     return {
@@ -289,7 +289,7 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
         ['Rate implied by the quote', `${r100(imp)} per $100${mod !== 1 ? ` before your mod of ${formatNumber(mod, 2)}` : ''}`],
         [`States above that rate for class ${code}`, `${above} of ${k.count}`],
       ],
-      note: `A quote adds the insurer’s own rate, a minimum premium, fees and state surcharges, and the study is of rates in effect on January 1, 2024: a gap of a few percent means nothing. A large gap is a reason to check the class code and the payroll on the quote. ${STUDY}`,
+      note: `A quote adds the insurer’s own rate, a minimum premium, fees and state surcharges, and the study is of rates in effect on January 1, 2026: a gap of a few percent means nothing. A large gap is a reason to check the class code and the payroll on the quote. ${STUDY}`,
     };
   }),
 };

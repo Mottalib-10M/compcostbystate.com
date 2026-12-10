@@ -25,7 +25,7 @@ export default definePage({
   ],
   body: (h) => `
 <h2>Workers’ comp insurance, from the rate to the premium</h2>
-<p>An insurer prices a workers’ comp insurance policy in layers. The first is the class rate, or the loss cost of the class to which the insurer adds its own multiplier for expenses, taxes and profit. The Oregon study describes both systems: in states that publish pure premiums, each insurer applies a loss cost multiplier; in states that publish full rates, the insurer may file a deviation (${h.src('dcbs_2024', 'Oregon state study')}). That is why two insurers can quote different prices for the same business in the same state.</p>
+<p>An insurer prices a workers’ comp insurance policy in layers. The first is the class rate, or the loss cost of the class to which the insurer adds its own multiplier for expenses, taxes and profit. The Oregon study describes both systems: in states that publish pure premiums, each insurer applies a loss cost multiplier; in states that publish full rates, the insurer may file a deviation (${h.src('dcbs_2026', 'Oregon state study')}). That is why two insurers can quote different prices for the same business in the same state.</p>
 <p>The next layers belong to the employer: its experience modification once it has enough history, schedule credits or debits for its safety record, a premium discount on large policies, and sometimes a deductible. The study leaves all of these out, because they are not comparable from state to state, so its rates are an average starting point.</p>
 ${h.mini('estimate', { t: 'The starting premium of one class', p: ['code', 'st', 'pay'], d: { code: '8810', st: 'TX', pay: OFF.pay } })}
 <h2>Who sets the rates in your state</h2>
@@ -42,5 +42,5 @@ ${h.table(['State', 'Share of premiums, 2023', 'Employers in the pool'], Object.
   tool: 'estimate',
   toolArg: { code: OFF.code, st: OFF.st, pay: OFF.pay },
   related: ['workmans-comp', 'workers-comp-quotes', 'workers-comp-insurance-for-small-business', 'state-fund-workers-comp'],
-  sources: ['dcbs_2024', 'nasi_2022', 'ca_dwc_faq'],
+  sources: ['dcbs_2026', 'nasi_2022', 'ca_dwc_faq'],
 });

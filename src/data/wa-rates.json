@@ -1,12 +1,12 @@
 {
-"_source": "Washington State Department of Labor & Industries: 2026 hourly rates by risk classification code and fund (adopted) and proposed 2027 rates; composite base rates by business type. State fund rates per hour worked.",
+"_source": "Washington State Department of Labor & Industries: 2026 hourly rates by risk classification code and fund and 2027 hourly rates (both adopted; 2027 adopted on November 30, 2026); composite base rates by business type. State fund rates per hour worked.",
 "urls": {
 "page": "https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/index",
 "fund2026": "https://lni.wa.gov/insurance/_docs/2026RatesByClassCodeFund.xlsx",
-"fund2027": "https://lni.wa.gov/insurance/_docs/Proposed2027RatesByClassCodeFund.xlsx",
-"bus2027": "https://lni.wa.gov/insurance/_docs/Proposed2027RatesBusTypeClassCode.xlsx"
+"fund2027": "https://lni.wa.gov/insurance/_docs/2027RatesByClassCodeFund.xlsx",
+"bus2027": "https://lni.wa.gov/insurance/_docs/2027RatesBusTypeClassCode.xlsx"
 },
-"retrieved_at": "2026-11-13",
+"retrieved_at": "2026-12-10",
 "classes": {
 "0101": {
 "desc": "Excavation, Road Construction, Land Clearing, NOC",

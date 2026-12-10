@@ -1,16 +1,16 @@
 /**
  * Workers' compensation engine. Data:
- *   dcbs-2024.json  Oregon DCBS premium rate ranking, rates in effect on January 1, 2024: the index of 51 jurisdictions
+ *   dcbs-2026.json  Oregon DCBS premium rate ranking, rates in effect on January 1, 2026: the index of 51 jurisdictions
  *                   (Table 1) and the calculated manual rate of 53 classes in each (Appendix 6), dollars per $100 of payroll
- *   wa-rates.json   Washington L&I state fund, dollars per hour worked, 2026 adopted and 2027 proposed
+ *   wa-rates.json   Washington L&I state fund, dollars per hour worked, 2026 and 2027 (adopted November 30, 2026)
  *   params-2026.json coverage rules read on state sites, announced rate changes
  * Premium = payroll / 100 x rate x experience modification. Nothing here is a quote.
  */
-import D from '../../data/dcbs-2024.json';
+import D from '../../data/dcbs-2026.json';
 import W from '../../data/wa-rates.json';
 import P from '../../data/params-2026.json';
 
-export interface StateRow { index: number; rank: number; rank2022: number; pctMedian: number; effective: string }
+export interface StateRow { index: number; rank: number; rank2024: number; pctMedian: number; effective: string }
 export interface ClassRow { code: string; short: string; scope: string; rows: Record<string, [number, number]>; na: string[] }
 export interface WaClass { desc: string; group: string; comp2026: number; ded2026: number; comp2027: number; ded2027: number }
 export interface Rule { kind: 'all' | 'count' | 'optional' | 'payroll'; min: number | null; constr?: number; payrollMin?: number; quarterPay?: number; text: string; src: string }
@@ -23,10 +23,10 @@ export const STATES: Record<string, StateRow> = D.states as Record<string, State
  * read as gibberish). The study's own wording stays in `scope`; `short` is what the reader sees everywhere.
  */
 export const PLAIN: Record<string, string> = {
-  '5': 'Plant nurseries (farm)', '37': 'Field crop farms', '2003': 'Bakeries', '2702': 'Logging without heavy machinery',
+  '5': 'Plant nurseries (farm)', '37': 'Field crop farms', '106': 'Tree trimming and spraying', '2003': 'Bakeries', '2702': 'Logging without heavy machinery',
   '2710': 'Sawmills', '2731': 'Planing and molding mills', '2915': 'Veneer making', '3724': 'Machinery install and repair',
-  '5183': 'Plumbing', '5190': 'Electrical wiring in buildings', '5213': 'Concrete construction', '5221': 'Concrete floors and driveways',
-  '5403': 'Carpentry (general)', '5437': 'Cabinets and interior trim', '5474': 'Painting', '5506': 'Street and road paving',
+  '5183': 'Plumbing', '5190': 'Electrical wiring in buildings', '5221': 'Concrete floors and driveways',
+  '5403': 'Carpentry (general)', '5437': 'Cabinets and interior trim', '5445': 'Drywall installation', '5474': 'Painting',
   '5537': 'Heating and air conditioning', '5551': 'Roofing', '5645': 'House framing (up to 3 stories)', '6217': 'Excavation',
   '6504': 'Food manufacturing', '7219': 'Trucking', '7231': 'Parcel delivery and couriers', '7380': 'Drivers and chauffeurs',
   '7403': 'Aviation ground staff', '7600': 'Telecom and cable TV', '7710': 'Firefighters', '7720': 'Police officers',
@@ -54,7 +54,7 @@ export function classOf(code: string): ClassRow {
   if (!c) throw new Error(`Class ${code} not in the study`);
   return c;
 }
-/** Rate per $100 of payroll for a class in a state, January 1, 2024; null where the state has no comparable class. */
+/** Rate per $100 of payroll for a class in a state, January 1, 2026; null where the state has no comparable class. */
 export const rate = (code: string, st: string): number | null => classOf(code).rows[st]?.[1] ?? null;
 export const rankOf = (code: string, st: string): number | null => classOf(code).rows[st]?.[0] ?? null;
 /** States where the class has a rate. */

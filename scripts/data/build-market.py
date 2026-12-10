@@ -17,7 +17,7 @@ import pypdf
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 RAW = os.path.join(ROOT, 'data-raw'); OUT = os.path.join(ROOT, 'src', 'data')
-NAMES = json.load(open(os.path.join(OUT, 'dcbs-2024.json')))['names']
+NAMES = json.load(open(os.path.join(OUT, 'dcbs-2026.json')))['names']
 BY_NAME = {v: k for k, v in NAMES.items()}
 fail = []
 

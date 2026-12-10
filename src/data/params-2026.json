@@ -1,12 +1,18 @@
 {
-  "_lisezmoi": "Every legal or published figure of the site lives here or in dcbs-2024.json and wa-rates.json (built by scripts/data/build-data.py). Each value was read on the official source cited, on the date of retrieved_at.",
+  "_lisezmoi": "Every legal or published figure of the site lives here or in dcbs-2026.json and wa-rates.json (built by scripts/data/build-data.py). Each value was read on the official source cited, on the date of retrieved_at.",
   "year": 2026,
-  "retrieved_at": "2026-11-13",
+  "retrieved_at": "2026-12-10",
   "sources": {
+    "dcbs_2026": {
+      "url": "https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/26-2083.pdf",
+      "label": {
+        "en": "Oregon Department of Consumer and Business Services, Workers’ Compensation Premium Rate Ranking, Calendar Year 2026 (published December 2026)"
+      }
+    },
     "dcbs_2024": {
       "url": "https://www.oregon.gov/DCBS/DCBSPubs/reports/general/prem-rpt/24-2083.pdf",
       "label": {
-        "en": "Oregon Department of Consumer and Business Services, Workers’ Compensation Premium Rate Ranking, Calendar Year 2024 (published June 2025)"
+        "en": "Oregon Department of Consumer and Business Services, Workers’ Compensation Premium Rate Ranking, Calendar Year 2024 (published June 2025), previous edition"
       }
     },
     "dcbs_page": {
@@ -36,19 +42,19 @@
     "wa_notice2027": {
       "url": "https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/rates-notice",
       "label": {
-        "en": "Washington Department of Labor & Industries, 2027 rates notice: 4.9% average increase proposed, final rates adopted on November 30, in effect January 1, 2027"
+        "en": "Washington Department of Labor & Industries, 2027 rates notice: 4.9% average increase adopted on November 30, 2026, in effect January 1, 2027"
       }
     },
     "wa_fund2027": {
-      "url": "https://lni.wa.gov/insurance/_docs/Proposed2027RatesByClassCodeFund.xlsx",
+      "url": "https://lni.wa.gov/insurance/_docs/2027RatesByClassCodeFund.xlsx",
       "label": {
-        "en": "Washington Department of Labor & Industries, proposed 2027 hourly rates by risk class and fund (spreadsheet)"
+        "en": "Washington Department of Labor & Industries, adopted 2027 hourly rates by risk class and fund (spreadsheet)"
       }
     },
     "wa_bus2027": {
-      "url": "https://lni.wa.gov/insurance/_docs/Proposed2027RatesBusTypeClassCode.xlsx",
+      "url": "https://lni.wa.gov/insurance/_docs/2027RatesBusTypeClassCode.xlsx",
       "label": {
-        "en": "Washington Department of Labor & Industries, proposed 2027 rates by business type, with the all-class average (spreadsheet)"
+        "en": "Washington Department of Labor & Industries, adopted 2027 rates by business type, with the all-class average (spreadsheet)"
       }
     },
     "wa_account": {
@@ -316,18 +322,18 @@
     }
   },
   "orStudy": {
-    "purePremium": 0.63,
-    "ppChange": -9.9,
-    "lcm": 1.533,
-    "lcmChange": 5.5,
+    "purePremium": 0.54,
+    "ppChange": -3.6,
+    "lcm": 1.536,
+    "lcmChange": 0.2,
     "insurers": 30,
-    "insurerShare": 89,
+    "insurerShare": 88,
     "peakPct": 149,
     "peakYear": 1990,
     "lowPct": 68,
     "lowYear": 2018,
-    "index2022": 0.93,
-    "voluntaryLowRank": 14,
-    "source": "dcbs_2024"
+    "index2024": 0.89,
+    "voluntaryLowRank": 22,
+    "source": "dcbs_2026"
   }
 }

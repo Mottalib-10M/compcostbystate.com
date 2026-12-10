@@ -1,25 +1,31 @@
-/** Engine tests: values locked on the published tables (Oregon DCBS 2024 study, Washington L&I 2026). */
+/** Engine tests: values locked on the published tables (Oregon DCBS 2026 study, Washington L&I 2026 and 2027). */
 import { describe, expect, it } from 'vitest';
 import { rate, rankOf, premium, classRanking, stateClasses, indexRanking, modEffect, perHead, waCost, required, applyChange, MEDIAN, N_STATES, CLASSES, WA, WA_SQFT } from '../src/lib/engine/comp';
 import { getTool, TOOL_KINDS } from '../src/lib/tool-specs';
 
-describe('Oregon DCBS study, rates in effect on January 1, 2024', () => {
-  it('51 jurisdictions, 53 classes, median index $1.09', () => {
+describe('Oregon DCBS study, rates in effect on January 1, 2026', () => {
+  it('51 jurisdictions, 53 classes, median index $0.94', () => {
     expect(N_STATES).toBe(51);
     expect(CLASSES).toHaveLength(53);
-    expect(MEDIAN).toBe(1.09);
+    expect(MEDIAN).toBe(0.94);
   });
-  it('index: Hawaii highest, North Dakota lowest', () => {
+  it('index: Hawaii highest, West Virginia lowest', () => {
     const r = indexRanking();
-    expect(r[0]).toMatchObject({ st: 'HI', index: 2.52, rank: 1 });
-    expect(r[r.length - 1]).toMatchObject({ st: 'ND', index: 0.5, rank: 51 });
+    expect(r[0]).toMatchObject({ st: 'HI', index: 2.25, rank: 1 });
+    expect(r[r.length - 1]).toMatchObject({ st: 'WV', index: 0.42, rank: 51 });
   });
   it('class rates as published (appendix 6)', () => {
-    expect(rate('8810', 'HI')).toBe(0.48);
-    expect(rate('5551', 'GA')).toBe(28.84);
-    expect(rankOf('5551', 'GA')).toBe(1);
-    expect(rate('5645', 'GA')).toBe(38.79);
-    expect(rate('5190', 'CA')).toBe(2.78);
+    expect(rate('8810', 'HI')).toBe(0.35);
+    expect(rate('5551', 'MN')).toBe(32.33);
+    expect(rate('5551', 'GA')).toBe(21);
+    expect(rankOf('5551', 'GA')).toBe(3);
+    expect(rate('5645', 'GA')).toBe(29.99);
+    expect(rate('5190', 'CA')).toBe(2.99);
+    expect(rankOf('5190', 'CA')).toBe(4);
+    // 2026 edition: first page of appendix 6 cut by the PDF extraction, glued back by build-data.py
+    expect(rate('5', 'SC')).toBe(2.71);
+    expect(rate('5', 'MS')).toBe(1.69);
+    expect(rate('2702', 'MO')).toBe(18.95);
     expect(rate('8864', 'TX')).toBeNull();
   });
   it('every class: ranks 1..n continuous, rates not increasing with rank, N/A states left out', () => {
@@ -95,7 +101,7 @@ describe('naive testers, 2026-11-14', () => {
     const st = t.inputs.find((i) => i.id === 'st')!;
     expect(st.adv).toBeFalsy();
     const o = run('rank', { code: '5645', st: 'PA', pay: 300000 });
-    expect(o.value).toBe('$44,130');
+    expect(o.value).toBe('$22,080');
     expect(o.value).not.toMatch(/ to /);
     const range = o.rows.find(([l]) => /cheapest to the most expensive/.test(l))![1];
     const [lo, hi] = range.match(/\$[\d.]+/g)!.map((x) => Number(x.slice(1)));
@@ -105,9 +111,9 @@ describe('naive testers, 2026-11-14', () => {
     for (const k of ['state', 'index']) {
       const o = run(k, { st: 'CA', pay: 300000 });
       expect(o.rows.map((r) => r[0]).join(' ')).not.toMatch(/Index on/);
-      expect(o.rows.map((r) => r[1]).join(' ')).not.toContain('$5,580');
+      expect(o.rows.map((r) => r[1]).join(' ')).not.toContain('$5,970');
     }
-    expect(run('state', { st: 'CA', pay: 300000 }).value).toBe('$8,340');
+    expect(run('state', { st: 'CA', pay: 300000 }).value).toBe('$8,970');
   });
   it('class names in plain words: no NOC, no cut abbreviations', () => {
     for (const c of CLASSES) expect(c.short).not.toMatch(/\bNOC\b|Employ$|Nonmech|Refrig/);
@@ -119,7 +125,7 @@ describe('Naive testers 2026-11-14, third pass', () => {
   it('the state index is never shown in dollars', () => {
     const o = run('index', { st: 'HI' });
     expect(o.table!.headers.join(' ')).not.toMatch(/\$/);
-    expect(o.rows.map((r) => r.join(' ')).join(' ')).not.toMatch(/\$2\.52/);
+    expect(o.rows.map((r) => r.join(' ')).join(' ')).not.toMatch(/\$2\.25/);
   });
   it('cost per employee says where the payroll comes from', () => {
     const o = run('perEmployee', { code: '5190', st: 'CA' });
@@ -131,9 +137,9 @@ describe('Naive testers 2026-11-14, third pass', () => {
     expect(t.inputs.find((i) => i.id === 'code')!.kind === 'select' && (t.inputs.find((i) => i.id === 'code') as { options: { label: string }[] }).options.some((o) => o.label.endsWith('(0005)'))).toBe(true);
     expect(t.inputs.find((i) => i.id === 'mod')).toMatchObject({ label: 'Past injury claims score', fixed: true, decimals: 2 });
   });
-  it('home example: $8,340 a year, rate also as a share of wages', () => {
+  it('home example: $8,970 a year, rate also as a share of wages', () => {
     const o = run('all');
-    expect(o.value).toBe('$8,340');
-    expect(o.sub).toContain('(2.8% of wages)');
+    expect(o.value).toBe('$8,970');
+    expect(o.sub).toContain('(3.0% of wages)');
   });
 });
