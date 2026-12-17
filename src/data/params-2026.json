@@ -198,6 +198,8 @@
       "assessmentPct": 9.8,
       "wbfCents": 2.2,
       "boliCents": 0.2,
+      "wbfTotalCents": 2.4,
+      "wbfEmployerMinCents": 1.2,
       "source": "or_cost",
       "selfInsuredPct": 9.9,
       "selfGroupsPct": 10.3
