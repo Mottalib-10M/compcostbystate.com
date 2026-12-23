@@ -216,14 +216,15 @@ const SPECS: Record<string, (arg?: Arg) => ToolSpec> = {
       { value: 'or', label: `Oregon, 2027: +${CHANGES.or2027.purePremiumPct}%` },
       { value: 'wa26', label: `Washington, 2026: +${CHANGES.wa.chg2026}%` },
       { value: 'wa27', label: `Washington, 2027: +${CHANGES.wa.chg2027}%` },
+      { value: 'fl27', label: `Florida, 2027: −${-CHANGES.fl2027.pct}%` },
       { value: 'own', label: 'Another change' },
     ] },
     { id: 'own', label: 'Other change, percent', def: 0, max: 100, decimals: 1, adv: true, short: 'other change', help: 'From your insurer’s renewal letter' },
   ], arg, (v) => {
-    const map: Record<string, number> = { ca: CHANGES.ca.pct, or: CHANGES.or2027.purePremiumPct, wa26: CHANGES.wa.chg2026, wa27: CHANGES.wa.chg2027, own: n(v, 'own') };
+    const map: Record<string, number> = { ca: CHANGES.ca.pct, or: CHANGES.or2027.purePremiumPct, wa26: CHANGES.wa.chg2026, wa27: CHANGES.wa.chg2027, fl27: CHANGES.fl2027.pct, own: n(v, 'own') };
     const c = map[s(v, 'ch')] ?? 0, now = n(v, 'prem'), next = applyChange(now, c);
     return {
-      label: 'Premium after the average change', value: usd(next), example: `Example: ${usd(now)} a year and the ${s(v, 'ch') === 'ca' ? 'California' : 'selected'} change`, sub: `${c >= 0 ? '+' : ''}${formatNumber(c, 1)}%, so ${usd(next - now)} more a year`,
+      label: 'Premium after the average change', value: usd(next), example: `Example: ${usd(now)} a year and the ${s(v, 'ch') === 'ca' ? 'California' : 'selected'} change`, sub: `${c >= 0 ? '+' : ''}${formatNumber(c, 1)}%, so ${usd(Math.abs(next - now))} ${c >= 0 ? 'more' : 'less'} a year`,
       rows: [['Premium now', usd(now)], ['Change applied', `${formatNumber(c, 1)}%`], ['Per month after', usd(next / 12)]],
       note: 'An average across classes: your own class can move more or less, and insurers price on top of it. California’s figure is advisory: insurers are not bound by it.',
     };

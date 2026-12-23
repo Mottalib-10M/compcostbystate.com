@@ -75,6 +75,12 @@
         "en": "California Division of Workers’ Compensation, information for employers"
       }
     },
+    "fl_oir2027": {
+      "url": "https://content.govdelivery.com/accounts/FLOIR/bulletins/4330034",
+      "label": {
+        "en": "Florida Office of Insurance Regulation, release of November 16, 2026: Final Order approving a 7.4% workers’ compensation rate decrease for policies effective January 1, 2027"
+      }
+    },
     "fl_dwc": {
       "url": "https://myfloridacfo.com/division/wc/employer/coverage-requirements",
       "label": {
@@ -203,6 +209,13 @@
       "source": "or_cost",
       "selfInsuredPct": 9.9,
       "selfGroupsPct": 10.3
+    },
+    "fl2027": {
+      "pct": -7.4,
+      "approved": "2026-11-16",
+      "effective": "2027-01-01",
+      "streak": 11,
+      "source": "fl_oir2027"
     },
     "wa": {
       "avg2026": 0.7885,

@@ -35,8 +35,10 @@ ${h.mini('rank', { t: 'Florida against other states for one trade', p: ['code'],
 <h2>Three employees, two answers</h2>
 <p>Take two Florida businesses with three employees each. A retail shop is below the four-employee rule and need not carry coverage, unless its owners are corporate officers who bring the count to four. A three-person electrical contractor is in the construction industry and must be covered from the first employee. At the study rate for electrical wiring, ${K.r100(r('5190'))}, three electricians earning ${K.usd(50000)} each would cost about ${K.usd(K.prem(150000, r('5190')))} a year to insure, before the mod.</p>
 <p>Florida’s rates in the study date from ${S.effective}.</p>
+<h2>Florida rates fall ${K.pct(-K.CH.fl2027.pct, 1)} in 2027</h2>
+<p>On ${K.day(K.CH.fl2027.approved)}, Florida’s insurance commissioner issued a final order approving a statewide overall rate decrease of ${K.pct(-K.CH.fl2027.pct, 1)} for workers’ compensation, proposed by the National Council on Compensation Insurance (NCCI). It applies to new and renewal policies effective from ${K.day(K.CH.fl2027.effective)}, and the ${h.src('fl_oir2027', 'Office of Insurance Regulation')} counts it as the ${K.ord(K.CH.fl2027.streak)} consecutive year of lower rates. The rates on this page are those of the study, in effect on January 1, 2026: they do not include this decrease, which is an average across classes. The ${h.a('workers-comp-rate-changes', 'rate changes page')} applies it to your own premium.</p>
 `,
   tool: 'state', toolArg: { st: ST, pay: PAY },
   related: ['workers-comp-requirements-by-state', 'class-code-5645', 'georgia-workers-comp-rates', 'how-much-does-workers-comp-cost'],
-  sources: ['dcbs_2026', 'fl_dwc'],
+  sources: ['dcbs_2026', 'fl_dwc', 'fl_oir2027'],
 });

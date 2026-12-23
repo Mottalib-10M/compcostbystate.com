@@ -55,6 +55,7 @@ describe('premium arithmetic', () => {
     expect(h.perHour).toBeCloseTo(0.834, 6);
   });
   it('announced change', () => { expect(applyChange(10000, 6.6)).toBeCloseTo(10660, 6); });
+  it('Florida 2027: 7.4% decrease approved by the OIR on November 16, 2026', () => { expect(applyChange(10000, -7.4)).toBeCloseTo(9260, 6); });
 });
 
 describe('Washington state fund', () => {
